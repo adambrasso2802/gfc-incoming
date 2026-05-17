@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Financial Crisis Monitor</title>
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">FINANCIAL CRISIS MONITOR</div>
+  <div class="meta">
+    <span id="updated">last update: —</span>
+    <button id="refresh">REFRESH DATA</button>
+  </div>
+</header>
+
+<main>
+  <section class="grid-top">
+    <div class="card gauge-card">
+      <h2>36-MONTH CRISIS PROBABILITY</h2>
+      <div class="gauge-wrap">
+        <canvas id="gauge"></canvas>
+        <div id="gauge-label" class="gauge-label">—</div>
+      </div>
+      <div class="gauge-sub" id="gauge-sub">most likely trigger: —</div>
+    </div>
+    <div class="card scenarios-card">
+      <h2>MACRO SCENARIOS</h2>
+      <canvas id="scenarios"></canvas>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>RISK CATEGORIES</h2>
+    <table class="risk-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Probability</th>
+          <th>Base Case</th>
+          <th>Bear Case</th>
+          <th>Indicators</th>
+        </tr>
+      </thead>
+      <tbody id="risk-body"></tbody>
+    </table>
+  </section>
+
+  <section class="card private-credit" id="pc-panel">
+    <h2>PRIVATE CREDIT DEEP DIVE</h2>
+    <div class="pc-grid">
+      <div class="pc-thesis">
+        <article class="thesis">
+          <h3>Marked to Fantasy</h3>
+          <p class="attribution">Nick Nemeth — Mispriced Assets</p>
+          <p>Private credit NAVs are systematically overstated because lenders mark to model rather than to market. When the 2025–2026 refinancing wall hits, impairments that have been deferred must be recognised.</p>
+        </article>
+        <article class="thesis">
+          <h3>The Hole</h3>
+          <p class="attribution">Nick Nemeth — Mispriced Assets</p>
+          <p>"The Hole" is the aggregate gap between stated book values and realisable values in a liquidation scenario across the private credit complex. The implied loss is large enough to be systemic if it reprices in a stress event.</p>
+        </article>
+      </div>
+      <div class="pc-meta">
+        <div class="pc-gauge-wrap">
+          <canvas id="pc-gauge"></canvas>
+          <div id="pc-gauge-label" class="gauge-label">—</div>
+        </div>
+        <div class="pc-text">
+          <h4>BEAR CASE</h4>
+          <p id="pc-bear">—</p>
+          <h4>KEY INDICATORS</h4>
+          <ul id="pc-indicators"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>SOURCE SENTIMENT SPLIT</h2>
+    <div id="sentiment-grid" class="sentiment-grid"></div>
+  </section>
+
+  <section class="card">
+    <h2>RAW SOURCES</h2>
+    <div id="sources-feed" class="sources-feed"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

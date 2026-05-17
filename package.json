@@ -1,0 +1,21 @@
+{
+  "name": "financial-crisis-monitor",
+  "version": "1.0.0",
+  "description": "Scrapes views on potential next financial crisis, synthesises with Claude, displays interactive dashboard.",
+  "type": "module",
+  "scripts": {
+    "scrape": "node src/scrapers/index.js",
+    "analyse": "node src/analysis/synthesise.js",
+    "dashboard": "node src/dashboard/server.js",
+    "all": "npm run scrape && npm run analyse && npm run dashboard"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.1",
+    "axios": "^1.7.7",
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "playwright": "^1.48.0",
+    "rss-parser": "^3.13.0"
+  }
+}
